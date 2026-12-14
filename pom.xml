@@ -10,7 +10,7 @@
     <version>1.0-SNAPSHOT</version>
 
     <properties>
-        <maven.compiler.release>26</maven.compiler.release>
+        <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>6.0.3</junit.version>
         <retrofit.version>2.9.0</retrofit.version>
@@ -21,38 +21,7 @@
 
     <build>
         <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.13.0</version>
-                <configuration>
-                    <!-- Two preview features are in use, so the build enables preview:
-                           - StructuredTaskScope (a preview API since Java 21; JEP 505 was the Java 25 round)
-                             in concurrency/Mod012StructuredConcurrency
-                           - primitive type patterns (a preview language feature since Java 23: JEP 455, then
-                             JEP 488 in 24 and JEP 507 in 25) in functionalfeatures/Mod014PatternMatchingSwitch
-                         Run main classes with the same flag, for example:
-                             java (enable-preview) -cp target/classes pl.training.concurrency.Mod012StructuredConcurrency
-                         See README.md for the exact command lines. -->
-                    <compilerArgs>
-                        <arg>--enable-preview</arg>
-                    </compilerArgs>
-                    <!-- JPMS training examples live in their own module roots and are
-                         compiled standalone via run.sh scripts; exclude them so the main
-                         single-module Maven build does not try to compile them together. -->
-                    <excludes>
-                        <exclude>pl/training/modules/**</exclude>
-                    </excludes>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.2</version>
-                <configuration>
-                    <argLine>--enable-preview</argLine>
-                </configuration>
-            </plugin>
+
         </plugins>
     </build>
 
